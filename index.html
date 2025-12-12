@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéBattle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: '#0f172a',
+              foreground: '#f8fafc',
+              card: '#1e293b',
+              'card-foreground': '#f8fafc',
+              primary: '#fbbf24',
+              'primary-foreground': '#1e293b',
+              secondary: '#334155',
+              'secondary-foreground': '#f8fafc',
+              muted: '#64748b',
+              'muted-foreground': '#94a3b8',
+              accent: '#f43f5e',
+              'accent-foreground': '#f8fafc',
+              border: '#334155',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Rajdhani', 'sans-serif'],
+            },
+            animation: {
+              float: 'float 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 0.6s ease-out forwards',
+              'pulse-glow': 'pulseGlow 2s infinite',
+              'beam-right': 'shootBeamRight 0.6s ease-out forwards',
+              'beam-left': 'shootBeamLeft 0.6s ease-out forwards',
+              'gather-energy': 'gatherEnergy 0.5s ease-in forwards',
+              'shake-red': 'shakeRed 0.5s cubic-bezier(.36,.07,.19,.97) both',
+              'shake-hard': 'shakeHard 0.5s cubic-bezier(.36,.07,.19,.97) both',
+              'hit-flash': 'hitFlash 0.2s ease-out',
+              'float-up': 'floatUp 0.8s ease-out forwards',
+              'flash': 'flash 2s ease-in-out infinite',
+              'lunge-right': 'lungeRight 0.4s ease-in-out',
+              'lunge-left': 'lungeLeft 0.4s ease-in-out',
+              'magic-charge': 'magicCharge 0.8s ease-in-out',
+              'shield-pulse': 'shieldPulse 2s infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseGlow: {
+                '0%, 100%': { boxShadow: '0 0 10px rgba(251, 191, 36, 0.5)' },
+                '50%': { boxShadow: '0 0 20px rgba(251, 191, 36, 0.8)' },
+              },
+              shootBeamRight: {
+                '0%': { width: '0%', opacity: '1' },
+                '100%': { width: '200%', opacity: '0' }
+              },
+              shootBeamLeft: {
+                '0%': { width: '0%', opacity: '1' },
+                '100%': { width: '200%', opacity: '0' }
+              },
+              gatherEnergy: {
+                '0%': { transform: 'scale(0) rotate(0deg)', opacity: '0' },
+                '50%': { opacity: '0.8' },
+                '100%': { transform: 'scale(1.5) rotate(180deg)', opacity: '0' }
+              },
+              shakeRed: {
+                '10%, 90%': { transform: 'translate3d(-1px, 0, 0)', color: 'red' },
+                '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+              },
+              shakeHard: {
+                '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+                '10%, 30%, 50%, 70%, 90%': { transform: 'translate3d(-10px, 5px, 0) rotate(-5deg)' },
+                '20%, 40%, 60%, 80%': { transform: 'translate3d(10px, -5px, 0) rotate(5deg)' }
+              },
+              hitFlash: {
+                '0%': { filter: 'brightness(1)' },
+                '50%': { filter: 'brightness(2) sepia(1) hue-rotate(-50deg) saturate(5)' },
+                '100%': { filter: 'brightness(1)' }
+              },
+              floatUp: {
+                '0%': { transform: 'translate(-50%, -50%) scale(1)', opacity: '1' },
+                '100%': { transform: 'translate(-50%, -150%) scale(1.5)', opacity: '0' }
+              },
+              flash: {
+                '0%, 100%': { filter: 'brightness(1) saturate(1) drop-shadow(0 0 0px transparent)' },
+                '50%': { filter: 'brightness(1.6) saturate(1.2) drop-shadow(0 0 25px rgba(255,255,255,0.7))' }
+              },
+              lungeRight: {
+                '0%': { transform: 'translateX(0) scale(1)' },
+                '40%': { transform: 'translateX(150px) scale(1.1) rotate(5deg)' },
+                '100%': { transform: 'translateX(0) scale(1)' }
+              },
+              lungeLeft: {
+                '0%': { transform: 'translateX(0) scale(1)' },
+                '40%': { transform: 'translateX(-150px) scale(1.1) rotate(-5deg)' },
+                '100%': { transform: 'translateX(0) scale(1)' }
+              },
+              magicCharge: {
+                '0%': { transform: 'scale(1)', filter: 'brightness(1)' },
+                '50%': { transform: 'scale(1.2)', filter: 'brightness(2) hue-rotate(90deg)' },
+                '100%': { transform: 'scale(1)', filter: 'brightness(1)' }
+              },
+              shieldPulse: {
+                '0%, 100%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0.4)' },
+                '50%': { boxShadow: '0 0 0 20px rgba(59, 130, 246, 0)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      .text-gradient-gold {
+        background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .text-gradient-legendary {
+        background: linear-gradient(135deg, #f43f5e 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      /* Custom Scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm",
+    "@google/genai": "https://esm.sh/@google/genai@^1.32.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
